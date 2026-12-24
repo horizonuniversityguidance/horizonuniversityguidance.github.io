@@ -1,0 +1,11 @@
+# Horizon Guidance website
+
+Plain HTML, CSS and JavaScript, with no build step. GitHub Pages can serve this folder as it is.
+
+- `config.js`: the enquiry email address, and later the Google Meet booking link.
+- `testimonials.js`: student testimonials. The section is hidden while the list is empty.
+- `index.html`: the home page text.
+- `services.html`: the Services and Pricing page, with the prices.
+- `about.html`: the About page text.
+- `assets/`: photos and self-hosted fonts. To change a photo, replace the file and keep its name.
+
