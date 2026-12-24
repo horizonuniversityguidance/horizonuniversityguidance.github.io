@@ -2,6 +2,14 @@
   const $ = id => document.getElementById(id);
   const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
   const { email, bookingUrl } = window.SITE;
+  const root = document.currentScript.src;   // the French pages sit one folder down
+  const words = {
+    en: { subject: ': ', times: 'Times that suit me: ', copied: 'Copied', failed: 'Copy failed' },
+    fr: { subject: '\u00a0: ', times: 'Mes disponibilités\u00a0: ', copied: 'Copié', failed: 'Échec de la copie' }
+  }[document.documentElement.lang];
+
+  // Switching language keeps the visitor at the same section.
+  all('.lang a', a => a.addEventListener('click', () => { a.hash = location.hash; }));
 
   // The address may only break before the @ on narrow screens.
   const [user, host] = email.split('@');
@@ -32,7 +40,7 @@
         const img = new Image(56, 56);
         img.alt = '';
         img.onerror = () => img.remove();
-        img.src = t.photo;
+        img.src = new URL(t.photo, root);
         who.append(img);
       }
       who.append(by);
@@ -52,8 +60,8 @@
       const f = new FormData($('enquiry'));
       const times = !$('times').hidden && f.get('times').trim();
       return {
-        subject: `${f.get('topic')}: ${f.get('name').trim()}`,
-        body: [f.get('message').trim(), times && `Times that suit me: ${times}`, f.get('name').trim()]
+        subject: f.get('topic') + words.subject + f.get('name').trim(),
+        body: [f.get('message').trim(), times && words.times + times, f.get('name').trim()]
           .filter(Boolean).join('\n\n')
       };
     };
@@ -66,8 +74,8 @@
 
     const copy = async (button, text) => {
       const label = button.dataset.label ??= button.textContent;
-      try { await navigator.clipboard.writeText(text); button.textContent = 'Copied'; }
-      catch { button.textContent = 'Copy failed'; }
+      try { await navigator.clipboard.writeText(text); button.textContent = words.copied; }
+      catch { button.textContent = words.failed; }
       setTimeout(() => { button.textContent = label; }, 2000);
     };
     $('copy-address').addEventListener('click', e => copy(e.currentTarget, email));
