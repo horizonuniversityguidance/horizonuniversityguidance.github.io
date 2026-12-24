@@ -81,18 +81,5 @@
       const { subject, body } = message();
       copy(e.currentTarget, `${subject}\n\n${body}`);
     });
-
-    // Highlight the section being read in the top menu.
-    const links = [...document.querySelectorAll('header nav a')];
-    const mark = () => {
-      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-      let now = links[0];
-      for (const a of links)
-        if ($(a.dataset.section || a.hash.slice(1)).getBoundingClientRect().top < innerHeight * .4) now = a;
-      if (atEnd) now = links.at(-1);
-      links.forEach(a => a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    };
-    addEventListener('scroll', mark, { passive: true });
-    mark();
   }
 }
