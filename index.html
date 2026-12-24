@@ -138,7 +138,8 @@
   <div class="in">
     <div class="intro">
       <h2>Tell us where you want to go</h2>
-      <p>Write to us about your studies, your plans or the questions you are stuck on. To book the free 15-minute consultation or another session, choose it in the form and suggest a few times.</p>
+      <p>Write to us about your studies, your plans or the questions you are stuck on. For a paid session, choose it in the form and suggest a few times.</p>
+      <p>For the free 15-minute consultation, <a href="#contact" data-book>pick a time in our calendar</a>.</p>
       <div class="reach">
         <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="26" rx="4"/><path d="m8 14 16 13 16-13"/></svg>
         <div><h3>Email Us</h3><a data-mail></a><button type="button" id="copy-address">Copy address</button></div>
@@ -153,20 +154,19 @@
       <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
       <label for="f-topic">I am writing about
         <select id="f-topic" name="topic">
-          <optgroup label="Sessions and packages">
-            <option data-times>Free 15-minute consultation</option>
-            <option data-times>30-minute focus session</option>
-            <option data-times>60-minute student consultation</option>
-            <option data-times>90-minute in-depth session</option>
-            <option>University / application strategy package</option>
-            <option>Complete application support package</option>
-          </optgroup>
           <optgroup label="Questions">
             <option>University guidance</option>
             <option>Career exploration</option>
             <option>Application support</option>
             <option>Study options abroad</option>
             <option>Something else</option>
+          </optgroup>
+          <optgroup label="Sessions and packages">
+            <option data-times>30-minute focus session</option>
+            <option data-times>60-minute student consultation</option>
+            <option data-times>90-minute in-depth session</option>
+            <option>University / application strategy package</option>
+            <option>Complete application support package</option>
           </optgroup>
         </select></label>
       <label for="f-times" class="wide" id="times">Times that suit you, with your time zone<input id="f-times" name="times" placeholder="Weekdays after 17:00, Paris time"></label>

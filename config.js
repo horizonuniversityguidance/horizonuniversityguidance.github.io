@@ -3,8 +3,6 @@ window.SITE = {
   // Where enquiries go.
   email: "horizonuniversityguidance@gmail.com",
 
-  // Phase two: paste your Google Meet booking page link here (for example a
-  // Google Calendar booking page). While it is empty, the booking buttons open the
-  // email form instead.
-  bookingUrl: ""
+  // The Google Calendar page where visitors book the free 15-minute consultation.
+  bookingUrl: "https://calendar.app.google/GYSd7tuU9ado3fNE9"
 };

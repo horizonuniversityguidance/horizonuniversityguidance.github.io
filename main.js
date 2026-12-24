@@ -19,7 +19,7 @@
   });
   $('year').textContent = new Date().getFullYear();
 
-  if (bookingUrl) all('[data-book]', a => { a.href = bookingUrl; });
+  if (bookingUrl) all('[data-book]', a => { a.href = bookingUrl; a.target = '_blank'; a.rel = 'noopener'; });
 
   // Everything below belongs to the home page.
   if ($('enquiry')) home();
@@ -49,12 +49,10 @@
       $('quotes').append(card);
     }
 
-    // Booking buttons: the Google Meet booking page once there is one, the form until then.
+    // The box for suggested times only shows for sessions.
     const showTimes = () => { $('times').hidden = !$('f-topic').selectedOptions[0].hasAttribute('data-times'); };
     $('f-topic').addEventListener('change', showTimes);
     showTimes();
-    if (!bookingUrl) all('[data-book]', a =>
-      a.addEventListener('click', () => { $('f-topic').selectedIndex = 0; showTimes(); }));
 
     const message = () => {
       const f = new FormData($('enquiry'));

@@ -138,7 +138,8 @@
   <div class="in">
     <div class="intro">
       <h2>Parlez-nous de votre projet</h2>
-      <p>Écrivez-nous au sujet de vos études, de vos projets ou des questions qui vous bloquent. Pour réserver l’échange gratuit de 15 minutes ou une autre séance, sélectionnez-les dans le formulaire et proposez quelques créneaux.</p>
+      <p>Écrivez-nous au sujet de vos études, de vos projets ou des questions qui vous bloquent. Pour une séance payante, sélectionnez-la dans le formulaire et proposez quelques créneaux.</p>
+      <p>Pour l’échange gratuit de 15 minutes, <a href="#contact" data-book>choisissez un créneau dans notre agenda</a>.</p>
       <div class="reach">
         <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="11" width="34" height="26" rx="4"/><path d="m8 14 16 13 16-13"/></svg>
         <div><h3>Par e-mail</h3><a data-mail></a><button type="button" id="copy-address">Copier l’adresse</button></div>
@@ -153,20 +154,19 @@
       <label for="f-name">Votre nom<input id="f-name" name="name" autocomplete="name" required></label>
       <label for="f-topic">Votre demande concerne
         <select id="f-topic" name="topic">
-          <optgroup label="Séances et formules">
-            <option data-times>Échange gratuit de 15 minutes</option>
-            <option data-times>Séance ciblée de 30 minutes</option>
-            <option data-times>Consultation étudiante de 60 minutes</option>
-            <option data-times>Séance approfondie de 90 minutes</option>
-            <option>Formule Stratégie d’études et de candidature</option>
-            <option>Formule Accompagnement complet des candidatures</option>
-          </optgroup>
           <optgroup label="Questions">
             <option>Orientation universitaire</option>
             <option>Choix de carrière</option>
             <option>Aide aux candidatures</option>
             <option>Études à l’étranger</option>
             <option>Autre sujet</option>
+          </optgroup>
+          <optgroup label="Séances et formules">
+            <option data-times>Séance ciblée de 30 minutes</option>
+            <option data-times>Consultation étudiante de 60 minutes</option>
+            <option data-times>Séance approfondie de 90 minutes</option>
+            <option>Formule Stratégie d’études et de candidature</option>
+            <option>Formule Accompagnement complet des candidatures</option>
           </optgroup>
         </select></label>
       <label for="f-times" class="wide" id="times">Vos disponibilités, avec votre fuseau horaire<input id="f-times" name="times" placeholder="En semaine après 17 h, heure de Paris"></label>
