@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://horizonuniversityguidance.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonuniversityguidance.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonuniversityguidance.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonuniversityguidance.github.io/"/>
+  </url>
+  <url>
+    <loc>https://horizonuniversityguidance.github.io/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonuniversityguidance.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonuniversityguidance.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonuniversityguidance.github.io/"/>
+  </url>
+  <url>
+    <loc>https://horizonuniversityguidance.github.io/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonuniversityguidance.github.io/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonuniversityguidance.github.io/fr/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonuniversityguidance.github.io/services.html"/>
+  </url>
+  <url>
+    <loc>https://horizonuniversityguidance.github.io/fr/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonuniversityguidance.github.io/services.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonuniversityguidance.github.io/fr/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonuniversityguidance.github.io/services.html"/>
+  </url>
+  <url>
+    <loc>https://horizonuniversityguidance.github.io/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonuniversityguidance.github.io/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonuniversityguidance.github.io/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonuniversityguidance.github.io/about.html"/>
+  </url>
+  <url>
+    <loc>https://horizonuniversityguidance.github.io/fr/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://horizonuniversityguidance.github.io/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://horizonuniversityguidance.github.io/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://horizonuniversityguidance.github.io/about.html"/>
+  </url>
+</urlset>
