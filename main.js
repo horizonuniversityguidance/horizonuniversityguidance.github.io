@@ -1,7 +1,7 @@
 {
   const $ = id => document.getElementById(id);
   const all = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
-  const { email, bookingUrl } = window.SITE;
+  const { email, bookingUrl, rates } = window.SITE;
   const root = document.currentScript.src;   // the French pages sit one folder down
   const words = {
     en: { subject: ': ', times: 'Times that suit me: ', copied: 'Copied', failed: 'Copy failed' },
@@ -21,8 +21,41 @@
 
   if (bookingUrl) all('[data-book]', a => { a.href = bookingUrl; a.target = '_blank'; a.rel = 'noopener'; });
 
+  if ($('money')) currencies();
+
   // Everything below belongs to the home page.
   if ($('enquiry')) home();
+
+  // The prices on the Services page are written in euros; the other currencies come from the rates in config.js.
+  function currencies() {
+    const lang = document.documentElement.lang;
+    const prices = [...document.querySelectorAll('.price')].map(el => ({ el, text: el.textContent, euros: parseInt(el.textContent, 10) }));
+    const buttons = [...document.querySelectorAll('#money button')];
+    const step = { INR: 10, USD: 1, GBP: 1 };   // round to the nearest 10 rupees, 1 dollar or 1 pound
+    const show = currency => {
+      const converted = currency !== 'EUR';
+      const format = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US',
+        { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
+      for (const { el, text, euros } of prices)
+        el.textContent = converted
+          ? format.format(Math.round(euros * rates[currency] / step[currency]) * step[currency]).replace(/\s/g, '\u00a0')
+          : text;
+      buttons.forEach(b => b.setAttribute('aria-pressed', b.value === currency));
+      $('rate').firstElementChild.hidden = !converted;
+    };
+    const day = $('rate').querySelector('time');
+    day.dateTime = rates.date;
+    day.textContent = new Date(rates.date).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+    // Remember the choice for the next visit, where the browser allows it.
+    buttons.forEach(b => b.addEventListener('click', () => {
+      show(b.value);
+      try { localStorage.setItem('currency', b.value); } catch { /* storage is off */ }
+    }));
+    let saved;
+    try { saved = localStorage.getItem('currency'); } catch { /* storage is off */ }
+    if (buttons.some(b => b.value === saved)) show(saved);
+    $('money').hidden = false;
+  }
 
   function home() {
     $('placeholder-note').hidden = !/@example\./.test(email);
